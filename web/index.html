@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bambu Lab vs. Formlabs — UAV 3D Engineering Workbench</title>
+  <meta name="description" content="Interactive 3D structural comparison of Bambu Lab FDM engineering filaments vs. Formlabs SLA resins for UAV airframes, propulsion mounts, and aero tooling." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AERO<span>3D</span></div>
+      <div>
+        <h1>Bambu Lab vs. Formlabs</h1>
+        <p class="subtitle">UAV Engineering Material Workbench · Stiffness · Hardness · Printability · PH Accessibility</p>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <div class="segmented" id="humidityToggle" role="group" aria-label="Ambient humidity">
+        <button data-wet="false" type="button">Drybox</button>
+        <button data-wet="true" class="active" type="button">Manila 75% RH</button>
+      </div>
+      <div class="segmented" id="currencyToggle" role="group" aria-label="Currency">
+        <button data-cur="PHP" class="active" type="button">PHP ₱</button>
+        <button data-cur="USD" type="button">USD $</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- Part & Simulation Control Bar -->
+    <section class="control-strip">
+      <div class="part-tabs" id="partTabs" role="tablist" aria-label="UAV Benchmark Part"></div>
+      <div class="sim-sliders">
+        <label class="slider-ctrl">
+          <span>Tip Load <strong id="loadVal">36 N</strong></span>
+          <input id="loadSlider" type="range" min="0" max="90" step="1" value="36" />
+        </label>
+        <label class="slider-ctrl">
+          <span>Temp Soak <strong id="tempVal">68 °C</strong></span>
+          <input id="tempSlider" type="range" min="25" max="120" step="1" value="68" />
+        </label>
+        <label class="slider-ctrl">
+          <span>Slice X <strong id="sliceVal">100%</strong></span>
+          <input id="sliceSlider" type="range" min="25" max="100" step="1" value="100" />
+        </label>
+      </div>
+      <div class="segmented" id="viewModeToggle" role="group" aria-label="3D Render Mode">
+        <button data-mode="material" class="active" type="button">Finish</button>
+        <button data-mode="stress" type="button">Stress Map</button>
+        <button data-mode="wire" type="button">Layers / X-Ray</button>
+      </div>
+    </section>
+
+    <!-- Synchronized Dual 3D Viewports -->
+    <section class="viewport-grid">
+      <!-- Viewport A: Bambu Lab FDM -->
+      <article class="vp-card vp-bambu">
+        <div class="vp-head">
+          <div>
+            <span class="badge badge-fdm">FDM · ANISOTROPIC</span>
+            <select id="selectA" aria-label="Select Material A"></select>
+          </div>
+          <div class="vp-actions">
+            <button class="btn-ghost" id="downloadStlBtn" type="button" title="Download binary STL">Export STL</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasA" aria-label="Interactive 3D Viewport A"></canvas>
+          <div class="vp-hud-tl" id="hudA">Drag to orbit · Scroll to zoom</div>
+          <div class="vp-hud-br" id="passBadgeA">—</div>
+        </div>
+        <div class="kpi-row" id="kpisA"></div>
+      </article>
+
+      <!-- Viewport B: Formlabs SLA -->
+      <article class="vp-card vp-formlabs">
+        <div class="vp-head">
+          <div>
+            <span class="badge badge-sla">SLA · ISOTROPIC</span>
+            <select id="selectB" aria-label="Select Material B"></select>
+          </div>
+          <div class="vp-actions">
+            <button class="btn-ghost" id="resetCamBtn" type="button">Reset View</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="canvasB" aria-label="Interactive 3D Viewport B"></canvas>
+          <div class="vp-hud-tl" id="hudB">Synced camera · Layerless UV cure</div>
+          <div class="vp-hud-br" id="passBadgeB">—</div>
+        </div>
+        <div class="kpi-row" id="kpisB"></div>
+      </article>
+    </section>
+
+    <!-- Stress Scale Legend & Engineering Verdict Banner -->
+    <section class="verdict-bar" id="verdictBar"></section>
+
+    <!-- Analytics Grid -->
+    <section class="charts-grid">
+      <article class="panel panel-wide">
+        <div class="panel-head">
+          <h2>Ashby Map: Stiffness vs. Density</h2>
+          <span class="panel-note">Click any bubble to load directly into Viewport A (FDM) or B (SLA)</span>
+        </div>
+        <svg id="ashbySvg" class="chart-svg" viewBox="0 0 760 360" role="img" aria-label="Ashby stiffness vs density scatter"></svg>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>7-Axis Engineering Fingerprint</h2>
+          <span class="panel-note">Selected A vs. B (0–10 normalized)</span>
+        </div>
+        <svg id="radarSvg" class="chart-svg" viewBox="0 0 420 360" role="img" aria-label="7-axis radar chart"></svg>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>XY vs. Z Anisotropy &amp; Hardness</h2>
+          <span class="panel-note">Inter-layer Z retention (%) · Shore scale</span>
+        </div>
+        <div id="anisoBars" class="bar-list"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>3-Year Lab TCO (Philippines Landed)</h2>
+          <span class="panel-note">CapEx + wash/cure + wear + material waste</span>
+        </div>
+        <label class="inline-slider">
+          <span>Annual print volume: <strong id="volKgVal">6 kg/yr</strong></span>
+          <input id="volKgSlider" type="range" min="1" max="18" step="1" value="6" />
+        </label>
+        <div id="tcoBars" class="bar-list"></div>
+      </article>
+
+      <article class="panel panel-wide">
+        <div class="panel-head">
+          <h2>Interactive UAV Mission Weighting &amp; Live Ranking</h2>
+          <div class="preset-btns" id="missionPresets"></div>
+        </div>
+        <div class="mcda-layout">
+          <div class="weight-sliders" id="weightSliders"></div>
+          <div class="ranking-list" id="rankingList"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Full Datasheet Matrix -->
+    <section class="panel table-panel">
+      <div class="panel-head">
+        <h2>Complete Material Datasheet Matrix (17 Materials)</h2>
+        <div class="table-filters">
+          <button class="chip active" data-filter="ALL" type="button">All (17)</button>
+          <button class="chip" data-filter="FDM" type="button">Bambu Lab FDM (9)</button>
+          <button class="chip" data-filter="SLA" type="button">Formlabs SLA (8)</button>
+          <input id="searchInput" type="search" placeholder="Filter material or UAV use..." aria-label="Filter materials" />
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table id="matTable">
+          <thead>
+            <tr>
+              <th data-sort="name">Material</th>
+              <th data-sort="process">Process</th>
+              <th data-sort="density_g_cm3">ρ (g/cm³)</th>
+              <th data-sort="youngs_modulus_xy_mpa">E_XY (MPa)</th>
+              <th data-sort="z_strength_retention_pct">Z-Ret (%)</th>
+              <th data-sort="tensile_strength_xy_mpa">UTS (MPa)</th>
+              <th data-sort="shore_normalized_d_equiv">Shore</th>
+              <th data-sort="hdt_045_c">HDT (°C)</th>
+              <th data-sort="wet_modulus_loss_pct">Wet Loss</th>
+              <th data-sort="surface_roughness_ra_um">Ra (µm)</th>
+              <th data-sort="printability_score">Printability</th>
+              <th data-sort="accessibility_score">PH Access</th>
+              <th data-sort="ph_php_per_kg">Est. Cost</th>
+            </tr>
+          </thead>
+          <tbody id="matTableBody"></tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        Built by <strong>BOXBoxee</strong> · Data sources: Bambu Lab &amp; Formlabs published Technical Data Sheets (ISO 527 / 178 / 75, ASTM D638 / D648 / D2240). Estimated proxy values are documented in <code>data/materials.json</code> (<code>derived_fields</code>).
+      </p>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

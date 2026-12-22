@@ -1,0 +1,146 @@
+{
+  "parts": [
+    {
+      "id": "naca2412_wing_rib",
+      "name": "NACA 2412 Wing Rib",
+      "stl_file": "naca2412_wing_rib.stl",
+      "category": "Airframe",
+      "description": "180 mm chord NACA 2412 airfoil rib with 12 mm carbon-spar socket, three lightening holes, and trailing-edge stringer notch.",
+      "solid_volume_cm3": 9.8,
+      "envelope_mm": [180.0, 22.0, 4.0],
+      "load_case": "Aerodynamic lift transfer + spar torsion clamp",
+      "beam_length_mm": 135.0,
+      "beam_width_mm": 4.0,
+      "beam_thickness_mm": 16.0,
+      "tip_load_n": 18.0,
+      "operating_temp_c": 48.0,
+      "dominant_stress_axis": "XY",
+      "max_allowable_deflection_mm": 1.2,
+      "required_fos": 2.0,
+      "mission_profile": "wing_rib",
+      "uav_role_note": "Low-mass airfoil fidelity & tropical-sun dimensional stability; FDM shines for cost and low density, SLA shines for thin-trailing-edge surface finish."
+    },
+    {
+      "id": "uav_motor_mount",
+      "name": "Cantilever Motor Mount",
+      "stl_file": "uav_motor_mount.stl",
+      "category": "Propulsion",
+      "description": "Brushless motor firewall mount for 16 mm carbon boom with 16x19 mm M3 bolt slots, cooling vents, and twin gusset ribs.",
+      "solid_volume_cm3": 14.6,
+      "envelope_mm": [76.0, 44.0, 38.0],
+      "load_case": "22 N peak thrust + 0.85 N·m torque + motor housing heat soak",
+      "beam_length_mm": 52.0,
+      "beam_width_mm": 22.0,
+      "beam_thickness_mm": 8.0,
+      "tip_load_n": 36.0,
+      "operating_temp_c": 68.0,
+      "dominant_stress_axis": "Z",
+      "max_allowable_deflection_mm": 0.95,
+      "required_fos": 2.5,
+      "mission_profile": "motor_mount",
+      "uav_role_note": "Punishing combination of heat, vibration, bending moment, and Z-axis pull-out. Separates PPA-CF/PET-CF/PAHT-CF from PLA and low-HDT resins."
+    },
+    {
+      "id": "spar_joiner_bracket",
+      "name": "Dihedral Spar Joiner Bracket",
+      "stl_file": "spar_joiner_bracket.stl",
+      "category": "Primary Structure",
+      "description": "4° dihedral wing-root joiner lug with twin M4 shear bolt bosses and stiffened web transferring root bending moment.",
+      "solid_volume_cm3": 18.2,
+      "envelope_mm": [88.0, 34.0, 26.0],
+      "load_case": "3.5g pull-up wing-root bending & bolt bearing shear",
+      "beam_length_mm": 64.0,
+      "beam_width_mm": 26.0,
+      "beam_thickness_mm": 10.0,
+      "tip_load_n": 65.0,
+      "operating_temp_c": 45.0,
+      "dominant_stress_axis": "Z",
+      "max_allowable_deflection_mm": 0.6,
+      "required_fos": 2.5,
+      "mission_profile": "fuselage_bracket",
+      "uav_role_note": "Primary structural joint where FDM interlayer Z-delamination is critical. SLA isotropy competes fiercely against PPA-CF."
+    },
+    {
+      "id": "pitot_aero_mast",
+      "name": "Pitot / Aero Sensor Mast",
+      "stl_file": "pitot_aero_mast.stl",
+      "category": "Avionics & Aero",
+      "description": "Streamlined NACA 0012 hollow pitot-static mast fairing with recessed O-ring seat and internal pressure-tube channel.",
+      "solid_volume_cm3": 8.4,
+      "envelope_mm": [32.0, 14.0, 92.0],
+      "load_case": "30 m/s cruise aerodynamic drag + wind-tunnel surface accuracy",
+      "beam_length_mm": 82.0,
+      "beam_width_mm": 10.0,
+      "beam_thickness_mm": 14.0,
+      "tip_load_n": 9.5,
+      "operating_temp_c": 42.0,
+      "dominant_stress_axis": "XY",
+      "max_allowable_deflection_mm": 0.5,
+      "required_fos": 2.0,
+      "mission_profile": "aero_fairing",
+      "uav_role_note": "Requires minimal Ra roughness, ±0.03 mm static-port tolerances, and zero leakage—where Formlabs SLA dominates."
+    }
+  ],
+  "mission_profiles": {
+    "wing_rib": {
+      "label": "Wing Rib & Airframe",
+      "weights": {
+        "specific_stiffness": 0.28,
+        "z_isotropy": 0.10,
+        "hardness_wear": 0.06,
+        "thermal_humidity": 0.14,
+        "printability": 0.18,
+        "accessibility_cost": 0.20,
+        "surface_precision": 0.04
+      }
+    },
+    "motor_mount": {
+      "label": "Motor Mount & Propulsion",
+      "weights": {
+        "specific_stiffness": 0.24,
+        "z_isotropy": 0.18,
+        "hardness_wear": 0.10,
+        "thermal_humidity": 0.24,
+        "printability": 0.08,
+        "accessibility_cost": 0.12,
+        "surface_precision": 0.04
+      }
+    },
+    "fuselage_bracket": {
+      "label": "Spar Joiner & Shear Bracket",
+      "weights": {
+        "specific_stiffness": 0.22,
+        "z_isotropy": 0.24,
+        "hardness_wear": 0.12,
+        "thermal_humidity": 0.12,
+        "printability": 0.10,
+        "accessibility_cost": 0.12,
+        "surface_precision": 0.08
+      }
+    },
+    "aero_fairing": {
+      "label": "Wind-Tunnel / Pitot Fairing",
+      "weights": {
+        "specific_stiffness": 0.16,
+        "z_isotropy": 0.14,
+        "hardness_wear": 0.10,
+        "thermal_humidity": 0.08,
+        "printability": 0.10,
+        "accessibility_cost": 0.10,
+        "surface_precision": 0.32
+      }
+    },
+    "composite_mold": {
+      "label": "Carbon Layup Mold & Tooling",
+      "weights": {
+        "specific_stiffness": 0.26,
+        "z_isotropy": 0.10,
+        "hardness_wear": 0.18,
+        "thermal_humidity": 0.22,
+        "printability": 0.04,
+        "accessibility_cost": 0.04,
+        "surface_precision": 0.16
+      }
+    }
+  }
+}
