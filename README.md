@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**An aeronautical engineering comparison of Bambu Lab carbon/glass-reinforced FDM filaments vs. Formlabs Form 4 SLA resins — built around real UAV structural parts, datasheet uncertainty, tropical humidity (Philippines), printability, accessibility, and an interactive dual-viewport 3D WebGL workbench.**
+**An comparison of Bambu Lab carbon/glass-reinforced FDM filaments vs. Formlabs Form 4 SLA resins — built around real UAV structural parts, datasheet uncertainty, tropical humidity (Philippines), printability, accessibility, and an interactive dual-viewport 3D WebGL workbench.**
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![MATLAB](https://img.shields.io/badge/MATLAB-Companion_Suite-0076A8?style=for-the-badge&logo=mathworks&logoColor=white)
