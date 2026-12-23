@@ -1,4 +1,4 @@
-# Bambu Lab FDM vs. Formlabs SLA — UAV 3D Engineering Workbench
+# Bambu Lab FDM vs. Formlabs SLA [UAV 3D Engineering Workbench]
 
 <div align="center">
 
