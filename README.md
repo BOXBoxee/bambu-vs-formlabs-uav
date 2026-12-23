@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**An comparison of Bambu Lab carbon/glass-reinforced FDM filaments vs. Formlabs Form 4 SLA resins. Built around real UAV structural parts, datasheet uncertainty, tropical humidity (Philippines), printability, accessibility, and an interactive dual-viewport 3D WebGL workbench.**
+A comparison of Bambu Lab carbon/glass-reinforced FDM filaments and Formlabs Form 4 SLA resins built around real UAV structural parts, datasheet uncertainty, tropical humidity in the Philippines, printability, accessibility, and an interactive dual-viewport 3D WebGL workbench.
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![MATLAB](https://img.shields.io/badge/MATLAB-Companion_Suite-0076A8?style=for-the-badge&logo=mathworks&logoColor=white)
@@ -12,45 +12,39 @@
 
 </div>
 
----
+## Key takeaways
 
-## Executive Takeaways
+1. **Stiffness vs. weight:** Formlabs Rigid 10K hits a `10.0 GPa` isotropic modulus, beating almost every desktop polymer, though it weighs `1.67 g/cm³` and shatters at `1.0%` elongation. Bambu Lab PPA-CF (`9.5 GPa`, `1.25 g/cm³`) gets 27% higher specific stiffness (`E/ρ`) with a fraction of the brittle failure risk.
+2. **Anisotropy (XY vs. Z):** Rigid Formlabs SLA resins keep about `94–95%` of their strength in the Z-axis thanks to UV crosslinking. Rigid Bambu Lab FDM composites drop to about `47–68%` in Z-tension because of layer delamination, so SLA has a big structural advantage whenever a load path cannot sit flat in the XY plane.
+3. **Humidity in Manila (~75% RH):** Hygroscopic Bambu PA6-CF drops `-34.8%` in flexural modulus once equilibrated in humid air, pulling its 5,000-trial motor-mount mission reliability down to `24.4%`. Low-moisture PET-CF (`-1.5%`, `85.6%` pass) and PPA-CF (`-2.4%`, `100%` pass) hold up much better outdoors.
+4. **Printability, surface finish, and cost (Philippines):** For wing ribs, canopies, and fast flight-test iteration, the Bambu Lab P1S/X1C is much easier to source and run (`3–5 day` local supply, ~₱1,300–₱3,500/kg, no IPA or UV PPE). For wind-tunnel force-balance models, pitot-static masts (`Ra ≈ 1.3 µm`), and carbon-layup tooling, the Formlabs Form 4 is unmatched, at ~6–10× higher landed cost.
 
-1. **Raw Stiffness vs. Weight Efficiency:** Formlabs **Rigid 10K** hits `10.0 GPa` isotropic modulus — beating almost every desktop polymer — *but* weighs `1.67 g/cm³` and shatters at `1.0%` elongation. Bambu Lab **PPA-CF** (`9.5 GPa`, `1.25 g/cm³`) delivers **27% higher specific stiffness** (`E/ρ`) at a fraction of the brittle failure risk.
-2. **Anisotropy Is the Real Divider:** Rigid **Formlabs SLA** resins average **~94–95% Z-axis strength retention** thanks to UV crosslinking. Rigid **Bambu Lab FDM** composites drop to **~47–68%** in Z-tension (layer delamination). If your load path cannot be laid flat in the XY plane, SLA gains a massive structural advantage.
-3. **Tropical Climate Reality (Manila ~75% RH):** Hygroscopic **Bambu PA6-CF** drops **-34.8% in flexural modulus** when equilibrated in humid air — crashing its 5,000-trial motor-mount mission reliability to **24.4%**! Low-moisture **PET-CF** (`-1.5%`, **85.6%** pass) and **PPA-CF** (`-2.4%`, **100%** pass) crush it outdoors.
-4. **Printability, Surface Finish & Cost (Philippines):** For **wing ribs, canopies, and rapid flight-test iteration**, **Bambu Lab P1S/X1C** dominates accessibility (`3–5 day` local supply, ~₱1,300–₱3,500/kg, zero IPA/UV PPE). For **wind-tunnel force-balance models, pitot-static masts (`Ra ≈ 1.3 µm`), and carbon-layup tooling**, **Formlabs Form 4** is unmatched — at **~6–10× higher landed cost**.
+## Engineering graphs
 
----
-
-## Key Engineering Graphs
-
-### 01 · Ashby Chart: Stiffness vs. Density (Specific Modulus)
+### 01 · Ashby chart: stiffness vs. density (specific modulus)
 ![Ashby Specific Stiffness](figures/01_ashby_specific_stiffness.png)
 
-### 02 · Inter-Layer Anisotropy (XY vs. Z Strength Retention)
+### 02 · Inter-layer anisotropy (XY vs. Z strength retention)
 ![Anisotropy XY vs Z](figures/02_anisotropy_xy_vs_z.png)
 
-### 03 · Shore Hardness & Ductility (Crash Survivability)
+### 03 · Shore hardness and ductility (crash survivability)
 ![Shore Hardness and Toughness](figures/03_shore_hardness_and_toughness.png)
 
-### 04 · Tropical Humidity (75% RH) & Thermal HDT Envelope
+### 04 · Tropical humidity (75% RH) and thermal HDT envelope
 ![Humidity and Thermal Knockdown](figures/04_humidity_thermal_knockdown.png)
 
-### 05 · Multi-Criteria UAV Engineering Fingerprint (MCDA Radar)
+### 05 · Multi-criteria UAV engineering fingerprint (MCDA radar)
 ![MCDA Radar Matrix](figures/05_uav_mcda_radar_matrix.png)
 
-### 06 · 5,000-Trial Monte Carlo Reliability (Motor Mount @ 36 N, 68 °C)
+### 06 · 5,000-trial Monte Carlo reliability (motor mount @ 36 N, 68 °C)
 ![Monte Carlo Motor Mount FOS](figures/06_monte_carlo_motor_mount_fos.png)
 
-### 07 · 3-Year Lab TCO (PHP) & Printability vs. Philippines Accessibility
+### 07 · 3-year lab TCO (PHP) and printability vs. Philippines accessibility
 ![TCO and Accessibility](figures/07_tco_cost_and_accessibility_ph.png)
 
----
+## Best material by UAV mission profile
 
-## Best Material by UAV Mission Profile
-
-| Mission Profile | #1 Winner | #2 Runner-Up | #3 Value / Alternative |
+| Mission profile | #1 winner | #2 runner-up | #3 value / alternative |
 | :--- | :--- | :--- | :--- |
 | **Wing Rib & Airframe** | Bambu PLA Basic (`6.09`) | Bambu PLA-CF (`5.83`) | Bambu PET-CF (`5.64`) |
 | **Motor Mount & Propulsion** | Formlabs Rigid 10K (`7.48`) | Formlabs High Temp V2 (`6.39`) | Bambu PPA-CF (`6.23`) |
@@ -58,20 +52,18 @@
 | **Wind-Tunnel / Pitot Fairing** | Formlabs Rigid 10K (`7.64`) | Formlabs High Temp V2 (`6.95`) | Formlabs Grey Resin V5 (`6.89`) |
 | **Carbon Layup Mold & Tooling** | Formlabs Rigid 10K (`8.63`) | Bambu PPA-CF (`7.52`) | Formlabs High Temp V2 (`7.31`) |
 
-> Note: Normalized 0–10 MCDA scores computed by [`src/scoring.py`](src/scoring.py) using mission weights defined in [`data/uav_parts.json`](data/uav_parts.json). Open the interactive web workbench to drag those weights live!
+> Note: Normalized `0–10` MCDA scores calculated by [`src/scoring.py`](src/scoring.py) using the mission weights in [`data/uav_parts.json`](data/uav_parts.json). Open the web workbench to drag those weights live.
 
----
+## Interactive 3D WebGL workbench (`web/`)
 
-## Interactive 3D WebGL Workbench (`web/`)
+Offline HTML/CSS/WebGL workbench with no external dependencies. It loads the exact parametric STL geometry generated by `src/geometry_3d.py`:
 
-Zero-dependency, offline-ready HTML/CSS/WebGL workbench that loads the **exact parametric STL geometry** generated by `src/geometry_3d.py`:
-
-- **Synchronized Dual 3D Viewports** comparing any Bambu Lab FDM filament side-by-side against any Formlabs SLA resin (orbit & zoom locked together)
-- **Live GLSL Microstructure Shaders:** procedural `0.2 mm` FDM layer-line ridges & carbon-fiber speckle vs. glossy isotropic UV-cured SLA resin
-- **Real-Time Cantilever Bending Deformation** driven by tip load (`0–90 N`), temperature soak (`25–120 °C`), and **Drybox vs. Manila 75% RH** toggle
-- **Von Mises Stress Heatmap** & **Layers / X-Ray Cutaway** modes with live **Slice X** cross-section plane
-- **One-click Binary STL Export** straight from the browser
-- Interactive **Ashby scatter** (click any bubble to inspect in 3D), **7-axis Radar**, **3-year PHP/USD TCO calculator**, **live MCDA weight sliders**, and **sortable 17-material TDS matrix**
+- Synced dual 3D viewports that put any Bambu Lab FDM filament side-by-side against any Formlabs SLA resin with locked orbit and zoom
+- Live GLSL microstructure shaders showing procedural `0.2 mm` FDM layer-line ridges and carbon-fiber speckle next to glossy isotropic UV-cured SLA resin
+- Real-time cantilever bending driven by tip load (`0–90 N`), temperature soak (`25–120 °C`), and a Drybox vs. Manila `75% RH` toggle
+- Von Mises stress heatmap, Layers / X-Ray cutaway modes, and a live Slice X cross-section plane
+- One-click binary STL export from the browser
+- Interactive Ashby scatter plot (click any bubble to inspect it in 3D), 7-axis radar chart, 3-year PHP/USD TCO calculator, live MCDA weight sliders, and a sortable 17-material TDS table
 
 ```bash
 # Open directly (zero build step, zero server required!)
@@ -80,11 +72,9 @@ xdg-open web/index.html    # Linux
 start web\index.html       # Windows
 ```
 
----
+## Parametric watertight 3D STL models (`models/stl/`)
 
-## Parametric Watertight 3D STL Models (`models/stl/`)
-
-All 4 printable CAD models are generated programmatically in pure NumPy (zero proprietary CAD licenses required) and validated for positive outward signed volume by [`tests/test_geometry_stl.py`](tests/test_geometry_stl.py):
+Pure NumPy generates all 4 printable CAD models with no proprietary CAD license needed, and [`tests/test_geometry_stl.py`](tests/test_geometry_stl.py) checks each one for positive outward signed volume:
 
 | File | Description | Triangles | BBox (mm) |
 | :--- | :--- | ---: | :--- |
@@ -95,19 +85,15 @@ All 4 printable CAD models are generated programmatically in pure NumPy (zero pr
 
 See [`models/README.md`](models/README.md) for recommended print orientations, nozzle/support settings, and post-cure schedules.
 
----
+## MATLAB companion suite (`matlab/`)
 
-## MATLAB Companion Suite (`matlab/`)
+Base-MATLAB scripts (no extra toolboxes needed) following the style of [`BOXBoxee/MATLAB-Data-Analysis`](https://github.com/BOXBoxee/MATLAB-Data-Analysis):
 
-Zero-dependency scripts matching the style of [`BOXBoxee/MATLAB-Data-Analysis`](https://github.com/BOXBoxee/MATLAB-Data-Analysis):
+- `matlab/analyze_materials.m`: loads `data/materials.csv`, prints FDM vs. SLA anisotropy stats, and plots Ashby and Z-retention charts
+- `matlab/beam_deflection_study.m`: solves motor-mount Euler-Bernoulli deflection and FOS under a 68 °C soak and wet knockdown
+- `matlab/monte_carlo_uav.m`: runs a 10,000-trial probabilistic comparison showing Manila humidity degradation on PA6-CF compared to PET-CF and PPA-CF
 
-- `matlab/analyze_materials.m` — Loads `data/materials.csv`, prints FDM vs. SLA anisotropy stats, and plots Ashby + Z-retention charts
-- `matlab/beam_deflection_study.m` — Solves motor-mount Euler-Bernoulli deflection & FOS under 68 °C soak + wet knockdown
-- `matlab/monte_carlo_uav.m` — 10,000-trial probabilistic comparison highlighting Manila humidity degradation on PA6-CF vs. PET-CF & PPA-CF
-
----
-
-## Repository Structure
+## Repository structure
 
 ```text
 bambu-vs-formlabs-uav/
@@ -133,7 +119,7 @@ bambu-vs-formlabs-uav/
 └── tests/                     # Pytest suite validating data, physics, STLs & MCDA
 ```
 
-## Quickstart & Reproduction
+## Quickstart and reproduction
 
 ```bash
 pip install -r requirements.txt
@@ -141,10 +127,10 @@ python3 -m src.run_pipeline      # Regenerates CSVs, STLs, 7 PNG/SVG charts & we
 pytest -v                        # Runs unit tests across data, mechanics, STLs & scoring
 ```
 
-## Data Transparency & Caveats
+## Data sources and caveats
 
-Primary mechanical values are anchored to published manufacturer Technical Data Sheets (see [`data/sources.md`](data/sources.md)). Where a vendor omits a secondary metric (e.g., ASTM D2240 Shore D hardness on FDM filaments or exact SLA Z-retention), proxy values are explicitly tagged in the `derived_fields` array inside [`data/materials.json`](data/materials.json). Prices represent retail USD/kg (or USD/L converted to USD/kg via bulk density) scaled by typical Philippines shipping/customs multipliers (`USD→PHP = 58.0` snapshot).
+Primary mechanical values come from published manufacturer Technical Data Sheets (see [`data/sources.md`](data/sources.md)). When a vendor leaves out a secondary metric (such as ASTM D2240 Shore D hardness on FDM filaments or exact SLA Z-retention), proxy values are tagged in the `derived_fields` array inside [`data/materials.json`](data/materials.json). Prices are retail USD/kg (or USD/L converted to USD/kg using bulk density) scaled by typical Philippines shipping and customs multipliers (`USD→PHP = 58.0` snapshot).
 
 ## License
 
-MIT — built by **Teddy Tapiador ([`BOXBoxee`](https://github.com/BOXBoxee))**, B.S. Aeronautical Engineering, WCC North Manila.
+MIT. Built by Teddy Tapiador ([`BOXBoxee`](https://github.com/BOXBoxee)), B.S. Aeronautical Engineering, WCC North Manila.
